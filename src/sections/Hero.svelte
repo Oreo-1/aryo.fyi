@@ -2,14 +2,6 @@
   import { onMount } from 'svelte';
   import { pb } from '../pocketbase.js';
 
-  // profile frame bezel: triangles evenly spaced around the photo, pointing at the center
-  const BEZEL_TICKS = 4;
-  const BEZEL_TICK = "0,-52.2 -2.2,-56 2.2,-56"; // in % of the frame
-  const bezelAngles = Array.from({ length: BEZEL_TICKS }, (_, i) => (i * 360) / BEZEL_TICKS);
-  // the ring is drawn as arcs between the triangles; this is the gap around each triangle, in degrees
-  const BEZEL_GAP = 14;
-  const bezelArcs = `0 ${BEZEL_GAP / 2} ${360 / BEZEL_TICKS - BEZEL_GAP} ${BEZEL_GAP / 2}`;
-
   onMount(() => {
     (async () => {
       try { // 'aryofyi' collection, items[0].hero_image
@@ -201,51 +193,22 @@
                     </a>
                 </div>
             </div>
-            <!-- profile frame: each layer sits at its own depth (translateZ), so the tilt gives parallax -->
+            <!-- profile frame: direct children can use translateZ for parallax when tilting -->
             <div class="col-12 col-md-4 profile-frame tilt-card"
                 data-tilt
                 data-tilt-max="14"
                 data-tilt-scale="1.04"
                 data-tilt-smooth="0.12">
 
-                <!-- bezel: a ring with triangles pointing at the photo -->
-                <div class="frame-bezel" aria-hidden="true">
-                    <svg viewBox="-62 -62 124 124">
-                        <!-- pathLength 360 = dash units are degrees; rotate(-90) starts the circle at the top triangle -->
-                        <circle r="57.5" pathLength="360" stroke-dasharray={bezelArcs} transform="rotate(-90)" />
-                        {#each bezelAngles as angle}
-                            <polygon points={BEZEL_TICK} transform="rotate({angle})" />
-                        {/each}
-                    </svg>
+                <!-- outline: a slightly bigger triangle that turns with the photo window -->
+                <div class="tri-outline" aria-hidden="true">
+                    <svg viewBox="0 0 100 100"><polygon points="50,0 93.3,75 6.7,75" /></svg>
                 </div>
 
-                <div class="profile-img-wrapper">
-                    <img id="profile-photo" src="/assets/cat-loading-hgb.gif" class="rounded-profile-img" alt="me">
-                </div>
-
-                <!-- frosted glass shard over the bottom-left edge -->
-                <div class="frame-accent frame-shard" aria-hidden="true">
-                    <svg viewBox="0 0 100 100">
-                        <polygon points="2,98 98,74 36,4" />
-                    </svg>
-                </div>
-
-                <div class="frame-accent frame-tri-big" aria-hidden="true">
-                    <svg viewBox="0 0 100 100">
-                        <polygon points="50,6 96,86 4,86" transform="rotate(14 50 60)" />
-                    </svg>
-                </div>
-
-                <div class="frame-accent frame-tri-small" aria-hidden="true">
-                    <svg viewBox="0 0 100 100">
-                        <polygon points="50,6 96,86 4,86" transform="rotate(-24 50 60)" />
-                    </svg>
-                </div>
-
-                <div class="frame-accent frame-tri-tiny" aria-hidden="true">
-                    <svg viewBox="0 0 100 100">
-                        <polygon points="50,6 96,86 4,86" transform="rotate(200 50 60)" />
-                    </svg>
+                <!-- photo window: the triangle turns, the photo inside turns back the other way
+                     at the same speed, so the photo stays still and the corners sweep over it -->
+                <div class="tri-photo">
+                    <img id="profile-photo" src="/assets/cat-loading-hgb.gif" alt="me">
                 </div>
             </div>
         </div>

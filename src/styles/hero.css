@@ -14,9 +14,8 @@
     aspect-ratio: 1 / 1;
     padding: 0;
 
-    --tri-r: 56%;          /* triangle size: center to corner, in % of the frame */
-    --tri-gap: 5%;         /* how much bigger the outline is than the photo window */
-    --tri-spin: 120s;      /* one full turn */
+    /* --tri-r, --tri-gap, --tri-spin and --photo-fade are set from the config at the top of
+       Hero.svelte (TRI_R, TRI_GAP, ROTATE_SECONDS, PHOTO_FADE). change them there */
 }
 
 /* depth of each layer for the tilt parallax: outline behind the photo */
@@ -44,7 +43,7 @@
 
 /* fades when the pocketbase photo replaces the placeholder gif */
 #profile-photo {
-    transition: opacity 0.5s ease;
+    transition: opacity var(--photo-fade) ease;
 }
 
 /* outline: same triangle as the photo window, just bigger, turning in step with it */
@@ -84,6 +83,13 @@
 /* animates the `rotate` property, not `transform`, so it stacks with the translateZ depth above */
 @keyframes tri-spin {
     to { rotate: 360deg; }
+}
+
+/* no rotation when ROTATE is off in Hero.svelte (.no-spin), or the visitor asked for reduced motion */
+.profile-frame.no-spin .tri-photo,
+.profile-frame.no-spin .tri-photo img,
+.profile-frame.no-spin .tri-outline svg {
+    animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

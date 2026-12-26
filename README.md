@@ -20,7 +20,7 @@ made with:
 - [ ] en -> id translation button
 - [ ] skill card needs revision probably. i think there's a better way to do it
 - [ ] short desc just below hero
-- [ ] app.css gettin a bit too crowded
+- [x] app.css gettin a bit too crowded
 <br>
 
 - [x] optimize the singular bootstrap js

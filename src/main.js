@@ -7,9 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 // import './styles/fonts.css';
 
 // styles
-import './styles/app.css';
-import './styles/hero.css';
-import './styles/leftbar.css'
+import './styles/app.css'; // imports every other file in ./styles
 
 import { mount } from 'svelte';
 import App from './App.svelte';

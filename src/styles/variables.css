@@ -1,0 +1,24 @@
+:root {
+
+    --background-color: #121212;
+
+    /* main theme: glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-bg-hover: rgba(255, 255, 255, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-hover: rgba(255, 255, 255, 0.22);
+    --glass-blur: blur(15px) saturate(140%);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.22);
+    --glass-radius: 20px;
+    --btn-bg: rgba(255, 255, 255, 0.12);
+    --btn-bg-hover: rgba(255, 255, 255, 0.2);
+    --btn-border: rgba(255, 255, 255, 0.15);
+
+    /* gold */
+    --gold-bg: rgba(212, 175, 55, 0.18);
+    --gold-border: rgba(212, 175, 55, 0.55);
+    --gold-text: #f6df8d;
+    --gold-shadow: rgba(212, 175, 55, 0.12);
+
+}

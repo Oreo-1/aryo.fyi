@@ -29,8 +29,13 @@ public/                    served as-is: /assets, /files, /fijecraft, favicon
 src/
   main.js                  loads bootstrap / fonts / our css, then starts App.svelte
   App.svelte               the whole page = one line per section, top to bottom
-  styles/app.css           the old style5.css, unchanged (global, like a <link> tag)
-  styles/fira-sans.css     the font
+  styles/                  global css, one file per section (same names as sections/)
+    app.css                only a list of @imports, no rules in here
+    variables.css          colors, glass, gold (:root)
+    base.css               html/body/a + helpers used by more than one section
+    background.css         vanta bg, dark overlay, theme toggle
+    navbar.css  leftbar.css  hero.css  skills.css  techstack.css
+    experience.css  projects.css  contact.css  footer.css
 
   sections/
     Navbar.svelte          navbar, smooth scroll buttons, mobile menu
@@ -53,7 +58,8 @@ Everything is plain html, so just edit the text in the section file:
 - **add a timeline entry** → `Experience.svelte`, copy a `<div class="timeline-item">`
 - **add a tech card / skill card** → `TechStack.svelte` / `Skills.svelte`, copy a card
 - **change the rotating tagline** → the `<p class="cycling-text">` lines in `Hero.svelte`
-- **change how something looks** → `src/styles/app.css`
+- **change how something looks** → the section's file in `src/styles/` (e.g. `projects.css`)
+- **change the colors / glass look** → `src/styles/variables.css`
 
 **add a new section:** create `src/sections/Whatever.svelte` (html inside), then add two lines to `App.svelte`:
 `import Whatever from './sections/Whatever.svelte';` and `<Whatever />`.
@@ -182,7 +188,8 @@ document.getElementById("navWhatever").addEventListener("click", (e) => {
   `public/`. not `./assets/...`.
 - **styling is mostly bootstrap classes.** `container container-custom`,
   `row g-4` + `col-md-4`, `py-5 mb-4`, `card mica-card`. only drop into
-  `src/styles/app.css` when there's no class for it.
+  `src/styles/` when there's no class for it: make a `whatever.css` and add its
+  `@import` to `app.css`.
 - **custom css?** always write `-webkit-backdrop-filter` **before**
   `backdrop-filter`. the other way works in dev but `pnpm build` drops the
   unprefixed line and the blur disappears.
@@ -196,7 +203,7 @@ document.getElementById("navWhatever").addEventListener("click", (e) => {
 ## notes
 - asset paths start with `/` (`/assets/...`, `/files/...`) because the files live in `public/`.
 - three.js / vanta are loaded lazily in `Background.svelte` so they don't block the first paint.
-- the theme toggle is still hidden (`FIX-SOON` class in app.css).
+- the theme toggle is still hidden (`FIX-SOON` class in background.css).
 - the contact form validates, but the mail api isn't wired yet (see the TODO in `ContactForm.svelte`).
 
 

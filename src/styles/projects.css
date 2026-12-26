@@ -1,0 +1,127 @@
+/*
+  ___          _        _        ___         _   _          
+ | _ \_ _ ___ (_)___ __| |_ ___ / __| ___ __| |_(_)___ _ _  
+ |  _/ '_/ _ \| / -_) _|  _(_-< \__ \/ -_) _|  _| / _ \ ' \ 
+ |_| |_| \___// \___\__|\__/__/ |___/\___\__|\__|_\___/_||_|
+            |__/                                            
+*/
+
+.projects-section-card .card {
+    height: 100%;
+    min-height: 500px;
+
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    overflow: hidden;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.15);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+    position: relative;
+
+    cursor: default;
+}
+
+.projects-section-card .card:hover {
+    transform:
+        translateY(-10px)
+        scale(1.02);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.projects-section-card .card-img-top {
+    height: 220px;
+
+    object-fit: cover;
+
+    border-top-left-radius: var(--glass-radius);
+    border-top-right-radius: var(--glass-radius);
+}
+
+.projects-section-card .card-img-alternative {
+    height: 220px;
+
+    object-fit: contain;
+    margin: 0 12px;
+
+    border-top-left-radius: var(--glass-radius);
+    border-top-right-radius: var(--glass-radius);
+}
+
+.projects-section-card .card-img-alternative-alternative {
+    height: 220px;
+
+    object-fit: cover;   /* Scale the image to fill the box */
+    object-position: top;
+
+    border-top-left-radius: var(--glass-radius);
+    border-top-right-radius: var(--glass-radius);
+}
+
+.projects-section-card .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.projects-section-card .card-text {
+    flex-grow: 1;
+}
+
+.projects-section-card .badge {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 500;
+    backdrop-filter: var(--glass-blur);
+}
+
+.projects-section-card .badge-gold {
+    background: var(--gold-bg) !important;
+    border: 1px solid var(--gold-border);
+    color: var(--gold-text);
+
+    padding: 0.5rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 500;
+    backdrop-filter: var(--glass-blur);
+
+    box-shadow: 0 4px 14px var(--gold-shadow);
+}
+
+.projects-section-card .btn-primary {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+}
+
+.projects-section-card .btn-outline-secondary {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+}
+
+.projects-section-card .btn:hover {
+    transform:
+        translateY(-2px)
+        scale(1.03);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+.projects-section-card .btn {
+  transition: transform 0.1s ease,
+              background 0.1s ease,
+              border-color 0.1s ease,
+              color 0.1s ease;
+  will-change: transform, background-color;
+}

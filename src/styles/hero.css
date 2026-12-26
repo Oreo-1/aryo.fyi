@@ -6,6 +6,17 @@
 
 */
 
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 200ms cubic-bezier(.2,.9,.2,1);
+}
+
+.tilt-card > * {
+  transform: translateZ(16px);
+  backface-visibility: hidden;
+}
+
 /* profile frame: a triangle window over the photo that turns slowly.
    direct children of .tilt-card can use translateZ for parallax */
 .profile-frame {
@@ -117,8 +128,8 @@
     .social-icons-wrapper{
         margin-bottom: 5vh;
     }
-    #skillset { /* coal alert? */
-        margin-top: 10vh;
+    #initial-pt {
+        padding-top: 25vh; /* gem alert? */
     }
 }
 

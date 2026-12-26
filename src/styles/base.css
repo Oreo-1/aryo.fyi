@@ -1,0 +1,42 @@
+/* global element styles + small helpers used by more than one section */
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+html {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: "Fira Sans", sans-serif;
+    padding-top: 0;
+}
+
+@media (max-width: 576px) {
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+    .mobile-hide {
+        display: none;
+    }
+    /* .container-custom {
+        max-width: none;
+    } */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container-custom {
+    max-width: 1000px;
+}
+
+.invert-color {
+    filter: invert(1);
+}

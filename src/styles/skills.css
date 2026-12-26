@@ -1,0 +1,58 @@
+/*
+  ___ _   _ _ _   ___      _   
+ / __| |_(_) | | / __| ___| |_ 
+ \__ \ / / | | | \__ \/ -_)  _|
+ |___/_\_\_|_|_| |___/\___|\__|
+                               
+*/
+
+.mica-card {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+
+    box-shadow: var(--glass-shadow);
+
+    transition: all 0.3s ease;
+
+    overflow: hidden;
+    cursor: default;
+}
+
+.mica-card:hover {
+    transform: translateY(-8px);
+
+    background: var(--glass-bg-hover);
+
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.mica-card .btn {
+    border-radius: 50px;
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    backdrop-filter: blur(10px);
+}
+
+.mica-card .btn:hover {
+    background: var(--btn-bg-hover);
+}
+
+.mica-card img {
+    height: 150px;
+    object-fit: cover;
+
+    /* padding: 20px; */
+
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+}
+
+@media (max-width: 576px) {
+    #skillset { /* coal alert? */
+        margin-top: 10vh;
+    }
+}

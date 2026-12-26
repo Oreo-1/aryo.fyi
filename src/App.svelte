@@ -16,6 +16,9 @@
   import ContactHeader from './sections/ContactHeader.svelte';
   import ContactForm from './sections/ContactForm.svelte';
   import Footer from './sections/Footer.svelte';
+
+  // first animation on, dun have no html
+  import Reveal from './sections/Reveal.svelte';
 </script>
 
 <!-- fixed components -->
@@ -34,3 +37,6 @@
 
 <!-- footer -->
 <Footer />
+
+<!-- fade in up on scroll -->
+<Reveal />

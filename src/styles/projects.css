@@ -100,6 +100,7 @@
     background: transparent;
     border: 1px solid var(--glass-border);
     backdrop-filter: var(--glass-blur);
+    color: #e8e8e8
 }
 
 .projects-section-card .btn:hover {

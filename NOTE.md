@@ -34,6 +34,7 @@ src/
     variables.css          colors, glass, gold (:root)
     base.css               html/body/a + helpers used by more than one section
     glass.css              the glass effect, shared by every panel/card
+    reveal.css             fade in up on scroll
     background.css         vanta bg, dark overlay, theme toggle
     navbar.css  leftbar.css  hero.css  skills.css  techstack.css
     experience.css  projects.css  contact.css  footer.css
@@ -49,6 +50,7 @@ src/
     ContactHeader.svelte   "Contacts" heading
     ContactForm.svelte     message form + other ways to reach me
     Footer.svelte
+    Reveal.svelte          fade in up on scroll (no html). what gets animated + timing
 ```
 
 ## everyday edits

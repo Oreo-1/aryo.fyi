@@ -1,0 +1,24 @@
+/* fade in up on first scroll. Reveal.svelte adds/removes these classes
+   (what gets animated + the stagger are set there) */
+
+/* waiting: the animation sits paused on its first frame, so the element is invisible */
+.reveal {
+    animation: fade-in-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both paused;
+}
+
+.reveal.is-visible {
+    animation-play-state: running;
+}
+
+/* bootstrap's .opacity-25 is !important and beats the fade, so hide the lines another way */
+hr.reveal:not(.is-visible) {
+    visibility: hidden;
+}
+
+/* animates `translate`, not `transform`, so it doesn't fight the cards' hover transforms */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+}

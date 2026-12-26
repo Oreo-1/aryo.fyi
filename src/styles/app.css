@@ -17,3 +17,5 @@
 @import './projects.css';
 @import './contact.css';     /* ContactHeader.svelte + ContactForm.svelte */
 @import './footer.css';
+
+@import './reveal.css';      /* fade in up on scroll, Reveal.svelte */

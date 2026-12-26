@@ -1,0 +1,44 @@
+/* the shared glass effect. the values themselves live in variables.css.
+   new glass panel? add its class to the lists below.
+   this loads before the section files, so a section can still override any of it */
+
+/* see-through background + blur */
+#toggle-darkmode-lightmode,
+.mica-navbar, /* own background in navbar.css */
+.leftbar-tab,
+.mica-card,
+.tech-card,
+.timeline-card,
+.projects-section-card .card,
+.contactme-btn,
+.message-panel,
+.mica-footer {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur); /* keep this one first, see NOTE.md */
+    backdrop-filter: var(--glass-blur);
+}
+
+/* border + shadow */
+#toggle-darkmode-lightmode,
+.mica-navbar, /* own shadow in navbar.css */
+.leftbar-tab,
+.mica-card,
+.tech-card,
+.timeline-card,
+.projects-section-card .card,
+.message-panel {
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* brighter on hover */
+.leftbar-tab:hover,
+.tech-card:hover, /* own background in techstack.css */
+.timeline-card:hover,
+.projects-section-card .card:hover, /* own shadow in projects.css */
+.contactme-btn:hover,
+.message-panel:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-shadow-hover);
+}

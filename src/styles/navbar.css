@@ -31,10 +31,6 @@
     transform: translateX(-50%);
 
     background: rgba(255, 255, 255, 0.03);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-
-    border: 1px solid var(--glass-border);
 
     border-radius: 50px;
 

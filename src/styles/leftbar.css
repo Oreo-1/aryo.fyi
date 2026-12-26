@@ -16,36 +16,6 @@
 }
 
 /* =========================================
-   Shared Utility Groupings (the tab and the "x" button)
-   ========================================= */
-
-/* Shared Glass Effects */
-.leftbar-pane,
-.leftbar-tab {
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-}
-
-/* Shared Button Resets & Flex Centering */
-/* .leftbar-close, */
-.leftbar-tab {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    cursor: pointer;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-}
-
-/* Shared Hover States */
-/* .leftbar-close:hover, */
-.leftbar-tab:hover {
-    background: var(--glass-bg-hover);
-    border-color: var(--glass-border-hover);
-}
-
-/* =========================================
    Components
    ========================================= */
 
@@ -77,6 +47,10 @@
 
     display: flex;
     flex-direction: column;
+
+    /* only the blur, no --glass-bg, so it is not in glass.css */
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
 
     /* darkness overlay for left pane */
     /* background: rgba(12, 12, 16, 0.75); */
@@ -136,9 +110,14 @@
     height: 188px;
     color: #ffffffbe;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+
     border-left: none;
     border-radius: 0 16px 16px 0;
-    box-shadow: var(--glass-shadow);
 
     transition:
         left var(--leftbar-t-move) var(--leftbar-ease),
@@ -149,10 +128,6 @@
 
 .leftbar-tab.is-open {
     left: var(--leftbar-w);
-}
-
-.leftbar-tab:hover {
-    box-shadow: var(--glass-shadow-hover);
 }
 
 /* =========================================

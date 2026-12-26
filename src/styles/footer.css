@@ -9,11 +9,6 @@
 .mica-footer {
     position: relative;
 
-    background: var(--glass-bg);
-
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-
     border-top: 1px solid var(--glass-border);
     border-radius: 25px 25px 0 0;
 

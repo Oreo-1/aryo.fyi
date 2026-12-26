@@ -40,14 +40,7 @@
 }
 
 .timeline-card {
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-
-    border: 1px solid var(--glass-border);
     border-radius: var(--glass-radius);
-
-    box-shadow: var(--glass-shadow);
 
     padding: 1.5rem 1.75rem;
 
@@ -60,9 +53,6 @@
 
 .timeline-card:hover {
     transform: translateY(-6px);
-    background: var(--glass-bg-hover);
-    border-color: var(--glass-border-hover);
-    box-shadow: var(--glass-shadow-hover);
 }
 
 .timeline-date {

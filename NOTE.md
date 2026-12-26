@@ -33,6 +33,7 @@ src/
     app.css                only a list of @imports, no rules in here
     variables.css          colors, glass, gold (:root)
     base.css               html/body/a + helpers used by more than one section
+    glass.css              the glass effect, shared by every panel/card
     background.css         vanta bg, dark overlay, theme toggle
     navbar.css  leftbar.css  hero.css  skills.css  techstack.css
     experience.css  projects.css  contact.css  footer.css
@@ -60,6 +61,7 @@ Everything is plain html, so just edit the text in the section file:
 - **change the rotating tagline** → the `<p class="cycling-text">` lines in `Hero.svelte`
 - **change how something looks** → the section's file in `src/styles/` (e.g. `projects.css`)
 - **change the colors / glass look** → `src/styles/variables.css`
+- **make something glass** → add its class to the lists in `src/styles/glass.css`
 
 **add a new section:** create `src/sections/Whatever.svelte` (html inside), then add two lines to `App.svelte`:
 `import Whatever from './sections/Whatever.svelte';` and `<Whatever />`.

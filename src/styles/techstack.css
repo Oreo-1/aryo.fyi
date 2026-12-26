@@ -7,12 +7,6 @@
 */
 
 .tech-card {
-    background: var(--glass-bg);
-
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-
-    border: 1px solid var(--glass-border);
     border-radius: 24px;
 
     padding: 28px 16px 20px;
@@ -26,8 +20,6 @@
         box-shadow 0.3s ease,
         background 0.3s ease;
 
-    box-shadow: var(--glass-shadow);
-
     overflow: hidden;
 
     position: relative;
@@ -39,10 +31,6 @@
         scale(1.02);
 
     background: rgba(255, 255, 255, 0.1);
-
-    border-color: var(--glass-border-hover);
-
-    box-shadow: var(--glass-shadow-hover);
 }
 
 .tech-card img {

@@ -7,14 +7,7 @@
 */
 
 .mica-card {
-    background: var(--glass-bg);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-
-    border: 1px solid var(--glass-border);
     border-radius: var(--glass-radius);
-
-    box-shadow: var(--glass-shadow);
 
     transition: all 0.3s ease;
 

@@ -2,6 +2,7 @@
 
 @import './variables.css';
 @import './base.css';
+@import './glass.css';       /* shared glass effect, sections can override it */
 
 /* fixed components */
 @import './background.css';  /* vanta bg, dark overlay, theme toggle */

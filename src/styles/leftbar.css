@@ -1,10 +1,15 @@
 :root {
     /* Dimensions & Easing */
-    --leftbar-w: min(330px, 86vw);
-    --leftbar-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --leftbar-tab-w: 44px;
+    --leftbar-gap: 0.75rem; /* smallest space left at the screen edges */
+    --leftbar-w: min(1000px, 100vw - var(--leftbar-tab-w) - 2 * var(--leftbar-gap));
+    --leftbar-h: min(700px, 100dvh - 4rem);
+    /* where the open card starts: centered, or further left if the handle wouldn't fit */
+    --leftbar-x: min((100vw - var(--leftbar-w)) / 2, 100vw - var(--leftbar-w) - var(--leftbar-tab-w) - var(--leftbar-gap));
+    --leftbar-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     
     /* Animation Timings */
-    --leftbar-t-move: 0.2s;
+    --leftbar-t-move: 0.5s;
     --leftbar-t-fade: 0.3s;
     --leftbar-t-hover: 0.2s;
     
@@ -36,41 +41,81 @@
     visibility: visible;
 }
 
-.leftbar-pane {
+/* holds the card + handle and slides them as one. parked so only the handle is on screen */
+.leftbar-shell {
     position: fixed;
-    inset: 0 auto auto 0; /* Equivalent to top: 0, left: 0 */
-    
-    width: var(--leftbar-w);
-    height: 100vh;
-    height: 100dvh;
+    inset: 0 auto 0 var(--leftbar-x);
+    margin: auto 0;
+
+    width: calc(var(--leftbar-w) + var(--leftbar-tab-w));
+    height: var(--leftbar-h);
     z-index: calc(var(--leftbar-z) + 10);
+
+    pointer-events: none; /* clicks above / below the handle go to the overlay */
+
+    transform: translateX(calc(-1 * (var(--leftbar-x) + var(--leftbar-w))));
+    transition: transform var(--leftbar-t-move) var(--leftbar-ease);
+}
+
+.leftbar-shell.is-open {
+    transform: none;
+}
+
+/* one sheet of glass behind both. Leftpane.svelte cuts it to shape, the glass is from glass.css */
+.leftbar-glass,
+.leftbar-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.leftbar-glass {
+    transition: background var(--leftbar-t-hover) ease;
+}
+
+/* a css border can't follow the shape, so the border is an svg line */
+.leftbar-outline path {
+    fill: none;
+    stroke: var(--glass-border);
+    transition: stroke var(--leftbar-t-hover) ease;
+}
+
+/* hovering the handle lights up the whole piece */
+.leftbar-tab:hover ~ .leftbar-glass {
+    background: var(--glass-bg-hover);
+}
+
+.leftbar-tab:hover ~ .leftbar-outline path {
+    stroke: var(--glass-border-hover);
+}
+
+.leftbar-card {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--leftbar-w);
 
     display: flex;
     flex-direction: column;
 
-    /* only the blur, no --glass-bg, so it is not in glass.css */
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+    border-radius: var(--glass-radius);
+    overflow: hidden;
+    pointer-events: auto;
 
-    /* darkness overlay for left pane */
-    /* background: rgba(12, 12, 16, 0.75); */
-    border-right: 1px solid var(--glass-border);
-    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
-
-    transform: translateX(-100%);
-    transition: transform var(--leftbar-t-move) var(--leftbar-ease);
-
-    overscroll-behavior: contain;
+    visibility: hidden;
+    transition: visibility var(--leftbar-t-move);
 }
 
-.leftbar-pane.is-open {
-    transform: translateX(0);
+.leftbar-shell.is-open .leftbar-card {
+    visibility: visible;
+    transition: none;
 }
 
 .leftbar-body {
     flex: 1;
     overflow-y: auto;
-    padding: 1.5rem;
+    overscroll-behavior: contain;
+    padding: 2.5rem;
     color: #fff;
 }
 
@@ -81,6 +126,15 @@
 
     width: 36px;
     height: 36px;
+    z-index: 1; /* above .leftbar-body */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
     border-radius: 50%;
     color: rgba(255, 255, 255, 0.8);
 
@@ -92,6 +146,7 @@
 }
 
 .leftbar-close:hover {
+    background: var(--btn-bg-hover);
     color: #fff;
 }
 
@@ -100,14 +155,14 @@
 }
 
 .leftbar-tab {
-    position: fixed;
+    position: absolute;
     top: 50%;
-    left: 0;
+    right: 0;
     transform: translateY(-50%);
-    z-index: calc(var(--leftbar-z) + 20);
+    z-index: 1; /* above the glass, it comes first in the html */
 
-    width: 44px;
-    height: 188px;
+    width: var(--leftbar-tab-w);
+    height: min(188px, 100% - 4rem);
     color: #ffffffbe;
 
     display: flex;
@@ -115,19 +170,11 @@
     justify-content: center;
     padding: 0;
     cursor: pointer;
+    pointer-events: auto;
 
-    border-left: none;
+    background: none;
+    border: none;
     border-radius: 0 16px 16px 0;
-
-    transition:
-        left var(--leftbar-t-move) var(--leftbar-ease),
-        background var(--leftbar-t-hover) ease,
-        border-color var(--leftbar-t-hover) ease,
-        box-shadow var(--leftbar-t-hover) ease;
-}
-
-.leftbar-tab.is-open {
-    left: var(--leftbar-w);
 }
 
 /* =========================================
@@ -158,17 +205,17 @@
 .leftbar-tab-icon span:nth-child(2) { top: 7px; }
 .leftbar-tab-icon span:nth-child(3) { top: 14px; }
 
-.leftbar-tab.is-open .leftbar-tab-icon span:nth-child(1) {
+.leftbar-shell.is-open .leftbar-tab-icon span:nth-child(1) {
     top: 7px;
     transform: rotate(45deg);
 }
 
-.leftbar-tab.is-open .leftbar-tab-icon span:nth-child(2) {
+.leftbar-shell.is-open .leftbar-tab-icon span:nth-child(2) {
     opacity: 0;
     transform: scaleX(0.35);
 }
 
-.leftbar-tab.is-open .leftbar-tab-icon span:nth-child(3) {
+.leftbar-shell.is-open .leftbar-tab-icon span:nth-child(3) {
     top: 7px;
     transform: rotate(-45deg);
 }
@@ -178,8 +225,11 @@
    ========================================= */
 
 @media (max-width: 576px) {
+    :root {
+        --leftbar-tab-w: 38px;
+    }
+
     .leftbar-tab {
-        width: 38px;
         height: 72px;
     }
 
@@ -189,9 +239,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .leftbar-pane,
-    .leftbar-tab,
-    .leftbar-tab.is-open,
+    .leftbar-shell,
+    .leftbar-card,
     .leftbar-overlay,
     .leftbar-tab-icon span {
         transition-duration: 0.01ms !important;
